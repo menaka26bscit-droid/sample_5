@@ -12,6 +12,65 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splash-screen" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+    <div class="splash-bg" aria-hidden="true">
+      <div class="splash-orb splash-orb-1"></div>
+      <div class="splash-orb splash-orb-2"></div>
+      <div class="splash-orb splash-orb-3"></div>
+      <div class="splash-grid-overlay"></div>
+    </div>
+
+    <div class="splash-content">
+      <div class="splash-logo-wrap" aria-hidden="true">
+        <div class="splash-logo-ring"></div>
+        <div class="splash-logo-mark">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="18" fill="url(#splashLogoGrad)" />
+            <path d="M32 15L11 25.6L32 36.2L53 25.6L32 15Z" fill="#ffffff" />
+            <path d="M19 31.6V41.2C19 44.2 24.8 47.6 32 47.6C39.2 47.6 45 44.2 45 41.2V31.6L32 38.2L19 31.6Z" fill="#bfdbfe" />
+            <path d="M51 26.8V40" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="51" cy="42" r="2.8" fill="#fde68a" />
+            <defs>
+              <linearGradient id="splashLogoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6" />
+                <stop offset="1" stop-color="#1e3a8a" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="splash-brand-name">Eduvia</div>
+      <p class="splash-tagline">Your Smart Student Benefits Hub</p>
+
+      <div class="splash-welcome-box">
+        <h1 class="splash-welcome-title" id="splash-title">Welcome to Eduvia</h1>
+        <p class="splash-welcome-text">
+          Every scholarship, grant, transit pass, and verified student perk — matched to you in one place.
+        </p>
+      </div>
+
+      <div class="splash-pills" aria-hidden="true">
+        <span class="splash-pill">Scholarships &amp; Grants</span>
+        <span class="splash-pill">Tech &amp; Transit Perks</span>
+        <span class="splash-pill">Campus Aid</span>
+      </div>
+
+      <div class="splash-progress" aria-hidden="true">
+        <div class="splash-progress-bar" id="splash-progress-bar"></div>
+      </div>
+
+      <button type="button" class="splash-cta" id="splash-enter-btn">
+        <span>Get Started</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Top Navigation Header -->

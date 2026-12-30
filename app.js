@@ -1140,10 +1140,45 @@
     });
   }
 
+  // ==================== SPLASH SCREEN ====================
+  function initSplashScreen() {
+    const splash = document.getElementById('splash-screen');
+    const enterBtn = document.getElementById('splash-enter-btn');
+    if (!splash) return;
+
+    let dismissed = false;
+    document.body.style.overflow = 'hidden';
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      splash.classList.add('is-hiding');
+      document.body.style.overflow = '';
+      setTimeout(() => splash.remove(), 560);
+    };
+
+    const timer = setTimeout(dismiss, 3200);
+
+    if (enterBtn) {
+      enterBtn.addEventListener('click', () => {
+        clearTimeout(timer);
+        dismiss();
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (!dismissed && (e.key === 'Escape' || e.key === 'Enter')) {
+        clearTimeout(timer);
+        dismiss();
+      }
+    }, { once: true });
+  }
+
   // ==================== BOOTSTRAP ====================
   applyTheme();
   renderProfileChip();
   updateTrackerBadges();
   bindEvents();
   switchView(state.activeView || 'discover');
+  initSplashScreen();
 })();
